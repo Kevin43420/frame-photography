@@ -1,6 +1,5 @@
 {
-  "version": "2026-11-29-passing-six",
-  "preserved_at": "2026-11-29T17:25:04.499260+08:00",
+  "version": "2026-11-29-interests",
   "photos": 63,
   "categories": {
     "Passing": 18,
@@ -8,7 +7,6 @@
     "Waiting": 12,
     "Staging": 12
   },
-  "chapters": 6,
-  "films": 5,
-  "url": "https://kevin43420.github.io/frame-photography/bloom/"
+  "chapters": 7,
+  "films": 5
 }

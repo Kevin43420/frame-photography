@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141d13">
+  <meta name="description" content="Step onto the piste or into the ring with Xiaobo He.">
+  <title>BLOOM · Interests — Fencing &amp; Boxing</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="app" id="app">
+    <div id="stage" class="stage" aria-label="Interactive practice arena"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="wordmark" href="../../#interests" aria-label="Back to Interests">BLOOM<span>INTERESTS</span></a>
+      <nav class="mode-switch" aria-label="Choose a sport">
+        <button type="button" data-mode="fencing" class="selected" aria-pressed="true">Fencing</button>
+        <button type="button" data-mode="boxing" aria-pressed="false">Boxing</button>
+        <a href="../tennis/" class="tennis-link">Tennis</a>
+      </nav>
+      <button class="quiet-button help-trigger" id="help-button" aria-label="Open game controls" aria-expanded="false" aria-controls="help-panel">How to play <span>?</span></button>
+    </header>
+
+    <section class="scoreboard" aria-label="Match score">
+      <div class="side-score player-side"><span class="name">You <i>IVORY</i></span><span class="score" id="player-score">00</span><div class="health-track" aria-label="Your health"><span id="player-health"></span></div></div>
+      <div class="match-meta"><span class="discipline" id="discipline">SABRE / FIRST TO 5</span><span class="clock" id="match-clock">02:00</span><span class="round-label" id="round-label">Practice match</span></div>
+      <div class="side-score opponent-side"><span class="name">Rival <i>OLIVE</i></span><span class="score" id="opponent-score">00</span><div class="health-track" aria-label="Rival health"><span id="opponent-health"></span></div></div>
+    </section>
+
+    <div class="live-announcement" id="announcement" role="status" aria-live="polite"></div>
+    <div class="range-readout" id="range-readout" hidden><span id="range-label">Out of range</span><span class="range-rule"><i id="range-marker"></i></span></div>
+
+    <div class="intro-copy" id="intro-copy"><span class="section-kicker">A STUDY IN DISTANCE</span><h1 id="mode-title">A matter<br>of <em>distance.</em></h1><p id="mode-description">Step onto the piste.<br>Watch the distance between you.</p></div>
+    <div class="stage-caption" aria-hidden="true"><span id="stage-caption">THE PISTE</span><i></i><span>BLOOM / INTERESTS</span></div>
+
+    <section class="scene-overlay" id="scene-overlay" aria-live="polite">
+      <div class="overlay-content">
+        <span class="overlay-kicker" id="overlay-kicker">PREPARING THE SCENE</span>
+        <h2 id="overlay-title">Lacing up.</h2>
+        <p id="overlay-text">Loading the athletes and their equipment.</p>
+        <div class="load-track" id="load-track"><span id="load-progress"></span></div>
+        <p class="capability-note" id="capability-note" hidden></p>
+        <button class="primary-button" id="start-button" hidden>Start match <span>ENTER</span></button>
+        <button class="quiet-button retry-button" id="retry-button" hidden>Try again</button>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="game-note"><span id="game-state">Loading athletes</span><span class="divider"></span><span id="game-tip">Take a moment to find your range.</span></div>
+      <div class="desktop-controls" aria-label="Keyboard controls"><span><kbd>A</kbd><kbd>D</kbd> Move</span><span><kbd>J</kbd> <b id="attack-key-label">Strike</b></span><span><kbd>K</kbd> Guard</span><span><kbd>SPACE</kbd> Dodge</span></div>
+      <div class="utility-actions"><button class="quiet-button" id="restart-button" disabled>Restart</button><button class="quiet-button" id="pause-button" disabled aria-pressed="false">Pause</button><button class="icon-button" id="camera-button" aria-label="Change camera angle" title="Change camera angle"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+    </footer>
+
+    <div class="touch-controls" id="touch-controls" aria-label="Touch controls">
+      <div class="touch-movement"><button data-input="left" aria-label="Move left">−<span>Back</span></button><button data-input="right" aria-label="Move right">+<span>Forward</span></button></div>
+      <div class="touch-actions"><button data-input="dodge" class="touch-secondary">Dodge</button><button data-input="guard" class="touch-secondary">Guard</button><button data-input="attack" class="touch-attack" id="touch-attack-label">Strike</button></div>
+    </div>
+
+    <aside class="help-panel" id="help-panel" hidden aria-label="Game controls">
+      <button class="help-close quiet-button" id="help-close" aria-label="Close controls">Close ×</button><span class="section-kicker">A LITTLE GUIDANCE</span><h2>Find your range.<br>Choose your moment.</h2>
+      <p>You play in ivory on the left. Your computer opponent wears olive.</p>
+      <dl><div><dt><kbd>A</kbd> <kbd>D</kbd> / arrow keys</dt><dd>Move along the piste or across the ring.</dd></div><div><dt><kbd>J</kbd></dt><dd>Press to strike. Let the movement finish before trying again.</dd></div><div><dt><kbd>K</kbd> Hold</dt><dd>Hold to guard. A well-timed block saves stamina.</dd></div><div><dt><kbd>SPACE</kbd></dt><dd>Dodge as you move to slip past a strike.</dd></div></dl>
+      <p class="rules-copy" id="rules-copy">First to five touches wins. A clean touch scores one point. Both fencers return to their marks after each touch.</p>
+      <p class="help-small">On touchscreens, use the controls below. Drag the arena to turn the camera. Press P to pause. The game pauses when you leave the tab.</p>
+    </aside>
+    <noscript><p class="noscript">Enable JavaScript to enter the arena.</p></noscript>
+  </main>
+  <script type="module" src="./game.js"></script>
+  <script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'){document.getElementById('overlay-title').textContent='The scene could not load.';document.getElementById('overlay-text').textContent='Check your connection and refresh the page.';}},true);window.addEventListener('unhandledrejection',function(e){if(String(e.reason).includes('dynamically imported')||String(e.reason).includes('fetch')){document.getElementById('overlay-title').textContent='Connection interrupted.';document.getElementById('overlay-text').textContent='Check your connection and refresh the page.';}});</script>
+</body>
+</html>
