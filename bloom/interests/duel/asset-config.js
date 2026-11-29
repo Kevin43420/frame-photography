@@ -8,7 +8,7 @@ export const ASSETS = {
     olive: { url: './assets/fencer-olive.glb?v=4dece3b245', height: 1.82, forwardYaw: 0, animationAliases, weaponSocket },
   },
   boxing: {
-    ivory: { url: './assets/boxer-ivory.glb?v=34369722bb', height: 1.82, forwardYaw: 0, animationAliases },
+    ivory: { url: './assets/boxer-ivory.glb?v=19ecca4d73', height: 1.82, forwardYaw: 0, animationAliases },
     olive: { url: './assets/boxer-olive.glb?v=e6e28c4fcc', height: 1.82, forwardYaw: 0, animationAliases },
   },
   sabre: {

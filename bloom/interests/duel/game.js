@@ -5,7 +5,7 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ASSETS } from './asset-config.js?v=e92c780fd7';
+import { ASSETS } from './asset-config.js?v=1a89de6ee7';
 
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp;
