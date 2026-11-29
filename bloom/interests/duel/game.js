@@ -5,14 +5,14 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ASSETS } from './asset-config.js';
+import { ASSETS } from './asset-config.js?v=e92c780fd7';
 
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp;
 const damp = THREE.MathUtils.damp;
 const C = {
-  fencing: { title:'A matter<br>of <em>distance.</em>', description:'Step onto the piste.<br>Watch the distance between you.', kicker:'A STUDY IN DISTANCE', caption:'THE PISTE', label:'Fencing', attack:'Strike', floor:.18, bound:5.8, start:1.68, minGap:.92, reach:2.24, speed:1.75, duration:120, windup:.23, active:.12, recovery:.41, attackCost:19, dodgeCost:24, scoreTo:5, camera:[1.6,4.4,12.8], rules:'First to five touches wins. A clean touch scores one point. Both fencers return to their marks after each touch.' },
-  boxing: { title:'A little<br><em>tension.</em>', description:'Step into the ring.<br>Find your rhythm between rounds.', kicker:'A STUDY IN RHYTHM', caption:'THE RING', label:'Boxing', attack:'Punch', floor:.51, bound:2.43, start:.91, minGap:.86, reach:1.39, speed:1.42, duration:120, windup:.17, active:.10, recovery:.31, attackCost:17, dodgeCost:23, scoreTo:0, camera:[5.8,5.0,8.4], rules:'Land punches to reduce your rival’s health. When time runs out, the boxer with more health wins.' },
+  fencing: { kitNames:['ivory','olive'], title:'A matter<br>of <em>distance.</em>', description:'Step onto the piste.<br>Watch the distance between you.', kicker:'A STUDY IN DISTANCE', caption:'THE PISTE', label:'Fencing', attack:'Strike', floor:.18, bound:5.8, start:1.68, minGap:.92, reach:2.24, speed:1.75, duration:120, windup:.23, active:.12, recovery:.41, attackCost:19, dodgeCost:24, scoreTo:5, camera:[1.6,4.4,12.8], rules:'First to five touches wins. A clean touch scores one point. Both fencers return to their marks after each touch.' },
+  boxing: { kitNames:['terracotta','slate blue'], title:'A little<br><em>tension.</em>', description:'Step into the ring.<br>Find your rhythm between rounds.', kicker:'A STUDY IN RHYTHM', caption:'THE RING', label:'Boxing', attack:'Punch', floor:.51, bound:2.43, start:.91, minGap:.86, reach:1.39, speed:1.42, duration:120, windup:.17, active:.10, recovery:.31, attackCost:17, dodgeCost:23, scoreTo:0, camera:[5.8,5.0,8.4], rules:'Land punches to reduce your rival’s health. When time runs out, the boxer with more health wins.' },
 };
 const dom = {
   app:$('app'), stage:$('stage'), overlay:$('scene-overlay'), overlayKicker:$('overlay-kicker'), overlayTitle:$('overlay-title'), overlayText:$('overlay-text'), progress:$('load-progress'), loadTrack:$('load-track'), start:$('start-button'), retry:$('retry-button'), capability:$('capability-note'), pause:$('pause-button'), restart:$('restart-button'), announcement:$('announcement'), clock:$('match-clock'), playerScore:$('player-score'), opponentScore:$('opponent-score'), playerHealth:$('player-health'), opponentHealth:$('opponent-health'), range:$('range-readout'), rangeMarker:$('range-marker'), rangeLabel:$('range-label'), state:$('game-state'), tip:$('game-tip'), help:$('help-panel'), helpButton:$('help-button'),
@@ -216,6 +216,10 @@ async function chooseMode(mode) {
   dom.retry.hidden=true;dom.capability.hidden=true;dom.loadTrack.hidden=false;dom.progress.style.transform='scaleX(0)';dom.announcement.classList.remove('visible');
   const c=C[mode];game.remaining=c.duration;dom.app.dataset.mode=mode;$('mode-title').innerHTML=c.title;$('mode-description').innerHTML=c.description;document.querySelector('#intro-copy .section-kicker').textContent=c.kicker;$('stage-caption').textContent=c.caption;$('attack-key-label').textContent=c.attack;$('touch-attack-label').textContent=c.attack;$('rules-copy').textContent=c.rules;$('discipline').textContent=mode==='fencing'?'SABRE / FIRST TO 5':'BOXING / 120 SECONDS';
   document.querySelectorAll('[data-mode]').forEach(b=>{const chosen=b.dataset.mode===mode;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));});
+  const [playerKit, rivalKit] = c.kitNames;
+  $('player-kit').textContent = playerKit.toUpperCase();
+  $('rival-kit').textContent = rivalKit.toUpperCase();
+  $('kit-help').textContent = `You wear ${playerKit} on the left. Your rival wears ${rivalKit}.`;
   document.querySelectorAll('.health-track').forEach(e=>e.classList.toggle('empty',mode==='fencing'));
   disposeStage(stageGroup);stageGroup=mode==='fencing'?makePiste():makeRing();scene.add(stageGroup);
   overlay('PREPARING THE SCENE','Lacing up.','Loading the athletes and their equipment.');

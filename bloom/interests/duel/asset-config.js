@@ -4,12 +4,12 @@ const animationAliases=Object.fromEntries(['idle','walk','attack','guard','dodge
 const weaponSocket={followHand:true,position:[0.0089476388,0.0704340041,0.0136636505],quaternion:[-.7071067812,0,0,.7071067812]};
 export const ASSETS = {
   fencing: {
-    ivory: { url: './assets/fencer-ivory.glb', height: 1.82, forwardYaw: 0, animationAliases, weaponSocket },
-    olive: { url: './assets/fencer-olive.glb', height: 1.82, forwardYaw: 0, animationAliases, weaponSocket },
+    ivory: { url: './assets/fencer-ivory.glb?v=1bdb152c6e', height: 1.82, forwardYaw: 0, animationAliases, weaponSocket },
+    olive: { url: './assets/fencer-olive.glb?v=4dece3b245', height: 1.82, forwardYaw: 0, animationAliases, weaponSocket },
   },
   boxing: {
-    ivory: { url: './assets/boxer-ivory.glb', height: 1.82, forwardYaw: 0, animationAliases },
-    olive: { url: './assets/boxer-olive.glb', height: 1.82, forwardYaw: 0, animationAliases },
+    ivory: { url: './assets/boxer-ivory.glb?v=34369722bb', height: 1.82, forwardYaw: 0, animationAliases },
+    olive: { url: './assets/boxer-olive.glb?v=e6e28c4fcc', height: 1.82, forwardYaw: 0, animationAliases },
   },
   sabre: {
     url: './assets/sabre.glb', length: 1.05, prepared:true,

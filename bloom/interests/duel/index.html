@@ -25,9 +25,9 @@
     </header>
 
     <section class="scoreboard" aria-label="Match score">
-      <div class="side-score player-side"><span class="name">You <i>IVORY</i></span><span class="score" id="player-score">00</span><div class="health-track" aria-label="Your health"><span id="player-health"></span></div></div>
+      <div class="side-score player-side"><span class="name">You <i id="player-kit">IVORY</i></span><span class="score" id="player-score">00</span><div class="health-track" aria-label="Your health"><span id="player-health"></span></div></div>
       <div class="match-meta"><span class="discipline" id="discipline">SABRE / FIRST TO 5</span><span class="clock" id="match-clock">02:00</span><span class="round-label" id="round-label">Practice match</span></div>
-      <div class="side-score opponent-side"><span class="name">Rival <i>OLIVE</i></span><span class="score" id="opponent-score">00</span><div class="health-track" aria-label="Rival health"><span id="opponent-health"></span></div></div>
+      <div class="side-score opponent-side"><span class="name">Rival <i id="rival-kit">OLIVE</i></span><span class="score" id="opponent-score">00</span><div class="health-track" aria-label="Rival health"><span id="opponent-health"></span></div></div>
     </section>
 
     <div class="live-announcement" id="announcement" role="status" aria-live="polite"></div>
@@ -61,14 +61,14 @@
 
     <aside class="help-panel" id="help-panel" hidden aria-label="Game controls">
       <button class="help-close quiet-button" id="help-close" aria-label="Close controls">Close ×</button><span class="section-kicker">A LITTLE GUIDANCE</span><h2>Find your range.<br>Choose your moment.</h2>
-      <p>You play in ivory on the left. Your computer opponent wears olive.</p>
+      <p id="kit-help">You play in ivory on the left. Your computer opponent wears olive.</p>
       <dl><div><dt><kbd>A</kbd> <kbd>D</kbd> / arrow keys</dt><dd>Move along the piste or across the ring.</dd></div><div><dt><kbd>J</kbd></dt><dd>Press to strike. Let the movement finish before trying again.</dd></div><div><dt><kbd>K</kbd> Hold</dt><dd>Hold to guard. A well-timed block saves stamina.</dd></div><div><dt><kbd>SPACE</kbd></dt><dd>Dodge as you move to slip past a strike.</dd></div></dl>
       <p class="rules-copy" id="rules-copy">First to five touches wins. A clean touch scores one point. Both fencers return to their marks after each touch.</p>
       <p class="help-small">On touchscreens, use the controls below. Drag the arena to turn the camera. Press P to pause. The game pauses when you leave the tab.</p>
     </aside>
     <noscript><p class="noscript">Enable JavaScript to enter the arena.</p></noscript>
   </main>
-  <script type="module" src="./game.js"></script>
+  <script type="module" src="./game.js?v=01d232e7fd"></script>
   <script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'){document.getElementById('overlay-title').textContent='The scene could not load.';document.getElementById('overlay-text').textContent='Check your connection and refresh the page.';}},true);window.addEventListener('unhandledrejection',function(e){if(String(e.reason).includes('dynamically imported')||String(e.reason).includes('fetch')){document.getElementById('overlay-title').textContent='Connection interrupted.';document.getElementById('overlay-text').textContent='Check your connection and refresh the page.';}});</script>
 </body>
 </html>

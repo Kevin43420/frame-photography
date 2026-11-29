@@ -1525,16 +1525,17 @@ body.chapters-enabled #portfolio > #interests {
 .interests-games a:focus-visible { outline: 2px solid #d9dfbd; }
 .game-photo { overflow: hidden; display: block; background: #263021; }
 .game-photo img { width: 100%; height: clamp(145px, 32vh, 430px); display: block; object-fit: cover; transition: transform .45s ease-out; }
-.game-photo--boxing img { object-position: center top; }
-.game-photo--boxing { position: relative; }
-.boxing-loop {
+.game-photo { position: relative; }
+.game-photo img { object-position: center 20%; }
+.game-loop {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center top; pointer-events: none;
-  opacity: 0; transition: transform .45s ease-out;
+  object-fit: cover; object-position: center 20%; pointer-events: none;
+  opacity: 0; transition: opacity .20s ease-out, transform .45s ease-out;
 }
-.boxing-loop.is-playing { opacity: 1; }
-@media (hover: hover) { .interests-games a:hover .boxing-loop { transform: scale(1.035); } }
-@media (prefers-reduced-motion: reduce) { .boxing-loop { display: none; } }
+.game-loop.is-playing { opacity: 1; }
+@media (hover: hover) { .interests-games a:hover .game-loop { transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { .game-loop { display: none; } }
+
 
 .game-caption { border-bottom: 1px solid #ccd4b83d; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 1px; font: 400 clamp(27px, 2.8vw, 48px)/1 'Instrument Serif', Georgia, serif; letter-spacing: -.018em; }
 .game-arrow { font: 300 .58em/1 Inter, sans-serif; color: #b1bd9d; transition: transform .22s; }
@@ -1651,9 +1652,9 @@ body.chapters-enabled #portfolio > #interests {
       <div class="interests-wrap">
         <div class="interests-intro"><h2 id="interests-title">Interests</h2><p>In my spare time, you’ll find me fencing, boxing, or playing tennis. <span>Gear up and play a round with me anytime.</span></p></div>
         <nav class="interests-games" aria-label="Choose a game">
-          <a href="interests/duel/?mode=fencing" aria-label="Play fencing"><span class="game-photo"><img src="media/interests/fencing.jpg" alt="" width="880" height="600" loading="lazy" decoding="async"></span><span class="game-caption"><span>Fencing</span><span class="game-arrow" aria-hidden="true">↗</span></span></a>
-          <a href="interests/tennis/" aria-label="Play tennis"><span class="game-photo"><img src="media/interests/tennis.jpg?v=fe0218322b" alt="" width="880" height="600" loading="lazy" decoding="async"></span><span class="game-caption"><span>Tennis</span><span class="game-arrow" aria-hidden="true">↗</span></span></a>
-          <a href="interests/duel/?mode=boxing" aria-label="Play boxing"><span class="game-photo game-photo--boxing"><img src="media/interests/boxing.jpg?v=56361dfedd" alt="" width="880" height="600" loading="lazy" decoding="async"><video class="boxing-loop" src="media/interests/boxing-right-hand.mp4?v=d85534a140" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="game-caption"><span>Boxing</span><span class="game-arrow" aria-hidden="true">↗</span></span></a>
+          <a href="interests/duel/?mode=fencing" aria-label="Play fencing"><span class="game-photo"><img src="media/interests/fencing.jpg?v=1f88d3b206" alt="" width="880" height="600" loading="lazy" decoding="async"><video class="game-loop" src="media/interests/fencing-movement.mp4?v=fa53e66cb8" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="game-caption"><span>Fencing</span><span class="game-arrow" aria-hidden="true">↗</span></span></a>
+          <a href="interests/tennis/" aria-label="Play tennis"><span class="game-photo"><img src="media/interests/tennis.jpg?v=6ad6ea5684" alt="" width="880" height="600" loading="lazy" decoding="async"><video class="game-loop" src="media/interests/tennis-forehand.mp4?v=c53e81e93d" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="game-caption"><span>Tennis</span><span class="game-arrow" aria-hidden="true">↗</span></span></a>
+          <a href="interests/duel/?mode=boxing" aria-label="Play boxing"><span class="game-photo game-photo--boxing"><img src="media/interests/boxing.jpg?v=3f6ba95d26" alt="" width="880" height="600" loading="lazy" decoding="async"><video class="game-loop" src="media/interests/boxing-right-hand.mp4?v=63efb09134" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="game-caption"><span>Boxing</span><span class="game-arrow" aria-hidden="true">↗</span></span></a>
         </nav>
       </div>
     </section>
@@ -5504,27 +5505,35 @@ if (location.hash === '#interests') {
 </script>
 <script>
 (() => {
-  const video = document.querySelector('.boxing-loop');
+  const videos = Array.from(document.querySelectorAll('.game-loop'));
+  const visible = new Set();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
 
-  function updatePlayback() {
-    if (visible && !document.hidden && !reducedMotion.matches) {
+  function update(video) {
+    if (visible.has(video) && !document.hidden && !reducedMotion.matches) {
       video.play().catch(() => video.classList.remove('is-playing'));
     } else {
       video.pause();
     }
   }
-
-  video.addEventListener('playing', () => video.classList.add('is-playing'));
-  video.addEventListener('pause', () => video.classList.remove('is-playing'));
-  video.addEventListener('error', () => video.classList.remove('is-playing'));
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    updatePlayback();
-  }).observe(video);
-  reducedMotion.addEventListener('change', updatePlayback);
-  document.addEventListener('visibilitychange', updatePlayback);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.isIntersecting) visible.add(video);
+      else visible.delete(video);
+      update(video);
+    }
+  });
+  for (const video of videos) {
+    video.addEventListener('playing', () => video.classList.add('is-playing'));
+    for (const event of ['pause', 'error']) {
+      video.addEventListener(event, () => video.classList.remove('is-playing'));
+    }
+    observer.observe(video);
+  }
+  const updateAll = () => videos.forEach(update);
+  reducedMotion.addEventListener('change', updateAll);
+  document.addEventListener('visibilitychange', updateAll);
 })();
 </script>
 </body>
