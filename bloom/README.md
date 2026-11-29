@@ -1,4 +1,4 @@
-# BLOOM · Xiaobo He
+# SHOTS · Xiaobo He
 
 Interactive photography and documentary portfolio.
 
