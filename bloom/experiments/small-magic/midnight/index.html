@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c24"><title>Small Magic · 午夜寻剑</title><link rel="stylesheet" href="midnight.css"></head>
+<body>
+<main id="night">
+ <canvas id="city" tabindex="0" aria-label="佐罗独自探索的午夜城市"></canvas>
+ <header><a class="brand" href="../" aria-label="返回 Small Magic">Small Magic</a><span class="divider"></span><span class="edition" lang="en">After Midnight</span><nav><button id="map-open">街区地图 <kbd>M</kbd></button><button id="notes-open">手记 <span id="tally">0/4</span></button></nav></header>
+ <div id="loading" role="status">正在点亮街灯…</div>
+ <div id="pin" hidden></div>
+ <aside id="quest"><span class="eyeline" id="chapter">00:17 · MIDNIGHT WALK</span><h1 id="quest-title">午夜寻剑</h1><p id="objective"></p><span id="route" role="status"></span></aside>
+ <div id="controls"><span>WASD / 方向键 移动</span><span>拖动画面 转动视角</span><span>E 互动</span></div>
+ <div id="touch-pad" aria-label="滑动摇杆移动"><i></i></div>
+ <button id="interact" hidden><kbd>E</kbd><span></span></button>
+ <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><span id="sheet-tag" class="eyeline"></span><button id="close" aria-label="关闭">×</button></div><h2 id="sheet-title"></h2><div id="sheet-body"></div></dialog>
+ <div id="fatal" hidden role="alert"><h2>城市未能载入</h2><p id="fatal-message"></p><button onclick="location.reload()">重新进入</button> <a href="../">返回 Small Magic</a></div>
+</main><script type="module" src="game.js"></script></body></html>
