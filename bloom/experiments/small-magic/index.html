@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8eddf">
+  <meta name="description" content="化身佐罗，蓄满月华斩出剑气；漫游香港 M+、古根海姆与夜映电影馆，与 NPC 聊天、猜拳和街舞 PK。">
+  <title>Small Magic · 小小魔法</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232d4438'/%3E%3Cpath d='M20 5L23 16L35 20L23 24L20 35L17 24L5 20L17 16Z' fill='%23ecd3a0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="social.css">
+  <link rel="stylesheet" href="moon.css">
+</head>
+<body>
+  <main id="game" aria-label="小小魔法游戏">
+    <canvas id="world" tabindex="0" aria-label="3D 互动世界，WASD 移动，按住 F 蓄力并松开释放月光斩"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Small Magic 首页"><span class="brand-mark" data-icon="spark"></span><span>small magic<span class="brand-sub">小 小 魔 法</span></span></a>
+      <nav class="modes" aria-label="游戏模式"><button id="sandbox-mode" class="mode active" aria-pressed="true"><span data-icon="leaf"></span>自由沙盒</button><button id="duel-mode" class="mode" aria-pressed="false"><span data-icon="spark"></span>巫师对决</button></nav>
+      <div class="utilities"><button id="sound" class="icon-button" aria-label="开启声音" title="声音 · M" data-icon="muted"></button><button id="help" class="icon-button" aria-label="操作指南" title="操作指南 · H" data-icon="help"></button><button id="settings" class="icon-button" aria-label="游戏设置" title="游戏设置" data-icon="settings"></button><span class="utility-divider"></span><button id="fullscreen" class="icon-button" aria-label="全屏游戏" title="全屏游戏" data-icon="expand"></button></div>
+    </header>
+    <section class="intro" id="intro"><div class="eyebrow"><span></span> THE MEADOW IS YOURS</div><h1>让世界，<br>发生一点魔法。</h1><p>没有任务，没有终点。<br>只有你，和一片等待奇迹的原野。</p><div class="location"><span data-icon="compass"></span>微光原野<span class="location-divider">/</span>晴 · 微风</div></section>
+    <aside class="journal" id="journal"><div class="journal-head"><span data-icon="leaf"></span><span>原野手记</span><span class="tiny">EXPLORER’S NOTES</span></div><p>每个小小的尝试，都有回应。</p><div class="note" data-note="fire"><span class="note-check"></span><span>点燃第一簇魔法</span><kbd>1</kbd></div><div class="note" data-note="frost"><span class="note-check"></span><span>让原野落一场霜</span><kbd>2</kbd></div><div class="note" data-note="growth"><span class="note-check"></span><span>唤醒一片新绿</span><kbd>4</kbd></div><div class="journal-foot"><span>已探索的法术</span><span><b id="discovered">0</b> / 10</span></div><div class="progress-track"><i id="discovery-progress"></i></div></aside>
+    <div id="duel-hud" class="duel-hud" hidden><div><span>你 · 原野巫师</span><div class="health-track" role="progressbar" aria-label="玩家生命值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="player-health"></i></div></div><div class="round-counter"><span id="score">0 : 0</span><small id="round">三局两胜 · 第 1 回合</small></div><div><span>练习对手 · 岚</span><div class="health-track enemy" role="progressbar" aria-label="对手生命值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="enemy-health"></i></div></div></div>
+    <div class="reticle" id="reticle" aria-hidden="true"><i></i><i></i></div>
+    <div class="world-label" id="world-label"><span class="world-label-dot"></span>随心漫游<span>A LITTLE WONDER</span></div>
+    <div class="left-bottom"><div class="movement"><div><kbd>W</kbd><div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div><span>漫步原野<small><b>Shift</b> 冲刺 <span>·</span> <b>Space</b> 跳跃</small></span></div></div>
+    <div class="right-bottom"><button id="reset" class="text-button"><span data-icon="reset"></span>重置原野 <kbd>R</kbd></button><button id="pause" class="text-button"><span data-icon="pause"></span>休息片刻 <kbd>P</kbd></button></div>
+    <section class="spell-dock" aria-label="法术工具栏"><div class="selected-spell"><span class="spell-flourish"></span><span id="spell-name">火焰</span><span id="spell-en">FIRE</span><span class="spell-flourish"></span></div><div id="spells" class="spell-buttons"></div><p class="cast-tip"><span class="mouse-icon"></span>点击原野施法 <span class="dot">·</span> 按住持续施法 <span class="desktop-tip"><span class="dot">·</span> 数字键 / 滚轮切换</span></p></section>
+    <div class="mobile-controls"><div id="joystick" aria-label="触屏移动摇杆"><span></span></div><div class="mobile-actions"><button id="mobile-dash" aria-label="冲刺">冲刺</button><button id="mobile-shield" aria-label="展开护盾">护盾</button><button id="mobile-jump" aria-label="跳跃">跳跃</button><button id="mobile-cast" aria-label="施放法术" data-icon="spark"></button></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading" id="loading"><span class="loading-spark" data-icon="spark"></span><span>正在唤醒原野</span><small>一点点魔法，马上就好。</small></div>
+    <div class="fatal" id="fatal" hidden><h2>这片原野需要 WebGL</h2><p>请使用支持 3D 图形的现代浏览器，并启用硬件加速。</p><button onclick="location.reload()">重新尝试</button></div>
+  </main>
+  <dialog id="modal"><button id="modal-close" class="icon-button modal-close" aria-label="关闭弹窗" data-icon="close"></button><div id="modal-content"></div></dialog>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

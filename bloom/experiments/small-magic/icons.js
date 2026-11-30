@@ -1,0 +1,40 @@
+const svg = (body, size = 24) => `<svg viewBox="0 0 ${size} ${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+export const icons = {
+  fire: svg('<path d="M13.4 2.8c.6 4.4-3.8 5.3-2.5 9.1 1.4-.7 2.4-2.1 2.5-3.7 3.6 2.4 5.1 5.3 3.6 8.6-1 2.2-3 3.5-5.3 3.5-3.7 0-6.1-2.6-6.1-5.9 0-3.6 2.8-5.3 3.7-8.3.5 1.4.5 2.8 0 4.1 3.1-2.8 3.4-4.8 4.1-7.4Z"/><path d="M12 14.2c.4 1.9-1.6 2.1-1.6 3.6 0 1 .7 1.7 1.6 1.7 1.1 0 1.8-.8 1.8-1.8 0-1.2-.7-2.4-1.8-3.5Z" fill="currentColor" fill-opacity=".18"/>'),
+  frost: svg('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4.7l3 2 3-2M9 19.3l3-2 3 2M4.2 10.9l3.3-1.6-.3-3.6M16.8 18.3l-.3-3.6 3.3-1.6M7.2 18.3l.3-3.6-3.3-1.6M19.8 10.9l-3.3-1.6.3-3.6"/>'),
+  wind: svg('<path d="M3 8h11.5A2.5 2.5 0 1 0 12 5.5M3 12h15a2.5 2.5 0 1 0-2.5-2.5M5 16h8a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 19h2"/>'),
+  growth: svg('<path d="M12 21v-9M12 14C5.9 15.1 3.5 10.7 4 6c5.5-.5 8.7 2.2 8 7M12 10c-.6-4.2 2-6.9 7.5-7-.1 5.6-2.9 8.2-7.5 8"/><path d="m7.5 9.5 4.5 4M12 11l4.5-4.5M8.5 21h7"/>'),
+  blast: svg('<path d="m12 3 1.8 5.6 5.8-2.2-2.3 5.7L23 14l-6 1.8 1.3 5.6-5.2-3.3L9 23l-.8-6-6 .4 3.9-4.7L2 8.2l6.1 1L12 3Z"/><circle cx="12" cy="13" r="2.4" fill="currentColor" fill-opacity=".16"/>'),
+  void: svg('<ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-27 12 12)"/><circle cx="12" cy="12" r="4.8" fill="currentColor" fill-opacity=".2"/><path d="M9.3 4.1a8.3 8.3 0 0 1 10.8 9.6M14.7 19.9a8.3 8.3 0 0 1-10.8-9.6"/>'),
+  tornado: svg('<path d="M3 4h18M4.5 7.5h15M6 11h12M7.5 14.5h9M9 18h6M11 21h2"/><path d="M19.5 7.5c0 2-2 2.5-5 3.5M7.5 14.5c0 2 2 2.5 5 3.5"/>'),
+  time: svg('<path d="M6 3h12M6 21h12M7 3c0 5.5 1.5 6 5 9-3.5 3-5 3.5-5 9M17 3c0 5.5-1.5 6-5 9 3.5 3 5 3.5 5 9"/><path d="M9 6h6l-3 3-3-3ZM9 18l3-3 3 3H9Z" fill="currentColor" fill-opacity=".2"/>'),
+  cleave: svg('<path d="m5 19 14-14M12.5 5.5l6-1 1 6M4 12.5l3 3M8.5 17l3 3M3 4l3 3M17 18l3 3"/><path d="M10 13.8 13.8 10" stroke-width="3"/>'),
+  gather: svg('<circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity=".18"/><path d="M12 2v5M9.5 4.5 12 7l2.5-2.5M22 12h-5m2.5-2.5L17 12l2.5 2.5M12 22v-5m2.5 2.5L12 17l-2.5 2.5M2 12h5M4.5 14.5 7 12 4.5 9.5"/>'),
+  sound: svg('<path d="m11 4-5 4H3v8h3l5 4V4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>'),
+  muted: svg('<path d="m11 4-5 4H3v8h3l5 4V4ZM16 9l5 6M21 9l-5 6"/>'),
+  help: svg('<circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4.8 1.7c-1.5.8-2.1 1.3-2.1 2.8M12 17h.01"/>'),
+  settings: svg('<path d="m9 3-.5 2.3-2 .9-2.1-.8-2.2 3.8 1.7 1.5v2.6l-1.7 1.5 2.2 3.8 2.1-.8 2 .9.5 2.3h4l.5-2.3 2-.9 2.1.8 2.2-3.8-1.7-1.5v-2.6l1.7-1.5-2.2-3.8-2.1.8-2-.9L13 3H9Z"/><circle cx="11" cy="12.3" r="3"/>'),
+  expand: svg('<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>'),
+  reset: svg('<path d="M3.5 10a8.5 8.5 0 1 1 1.7 7.3M3.5 4v6h6"/>'),
+  pause: svg('<path d="M8 5v14M16 5v14" stroke-width="3"/>'),
+  play: svg('<path d="m8 4 12 8-12 8V4Z" fill="currentColor" fill-opacity=".15"/>'),
+  close: svg('<path d="m6 6 12 12M18 6 6 18"/>'),
+  leaf: svg('<path d="M20 3C8 2 2 7 5 14c3 7 14 5 15-11Z"/><path d="M3 21 15 9M8 16l.3-5M8 16l5.2.2"/>'),
+  spark: svg('<path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/><path d="m20 2 .5 1.5L22 4l-1.5.5L20 6l-.5-1.5L18 4l1.5-.5L20 2Z"/>'),
+  compass: svg('<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" fill="currentColor" fill-opacity=".15"/>'),
+  chevron: svg('<path d="m8 10 4 4 4-4"/>'),
+};
+
+export const spells = [
+  { id: 'fire', name: '火焰', en: 'FIRE', key: '1', color: '#db8d51', description: '释放火球，点燃草木。按住蓄力，扩大冲击范围。' },
+  { id: 'frost', name: '冰霜', en: 'FROST', key: '2', color: '#83b7ce', description: '以寒霜覆盖大地，冻结目标并扑灭火焰。' },
+  { id: 'wind', name: '疾风', en: 'WIND', key: '3', color: '#a0bbae', description: '掀起一阵疾风，推动目标与散落的碎片。' },
+  { id: 'growth', name: '生长', en: 'GROWTH', key: '4', color: '#9cb776', description: '唤醒草木，让受损的原野重新生长。' },
+  { id: 'blast', name: '爆破', en: 'BLAST', key: '5', color: '#d7a15e', description: '引爆落点，击碎建筑并掀飞周围物体。' },
+  { id: 'void', name: '黑洞', en: 'SINGULARITY', key: '6', color: '#b09cc7', description: '召唤奇点，将附近物体卷向漩涡中心。' },
+  { id: 'tornado', name: '龙卷', en: 'TORNADO', key: '7', color: '#9ebdb1', description: '生成旋转的风柱，将碎片与敌人卷入空中。' },
+  { id: 'time', name: '时间', en: 'TIME', key: '8', color: '#c5b886', description: '让时间暂缓，冻结场景中的运动。' },
+  { id: 'cleave', name: '切割', en: 'CLEAVE', key: '9', color: '#b0bbc9', description: '射出锐利的魔法光刃，斩开前方障碍。' },
+  { id: 'gather', name: '聚集', en: 'GATHER', key: '0', color: '#bea67c', description: '聚拢大地的力量，在落点释放猛烈冲击。' },
+];
