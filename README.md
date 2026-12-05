@@ -4,6 +4,10 @@ A camera-inspired archive of photography, films and festival records. Built with
 
 Live site: <https://kevin43420.github.io/frame-photography/>.
 
+## SHOTS 课程作业备份
+
+[下载原始作业包（ZIP，57 MB）](https://github.com/Kevin43420/frame-photography/raw/b576520709b8723bd532e90a83bbf730ffcd4751/archives/SHOTS-Xiaobo-He-3061847.zip) · [浏览全部备份材料](https://github.com/Kevin43420/frame-photography/tree/course-submission) · [打开交互式作品集](https://kevin43420.github.io/frame-photography/bloom/)
+
 ## The experience
 
 - Turn the viewfinder dial between stills and motion. Film previews loop silently; the full player opens on request.
